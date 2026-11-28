@@ -1,0 +1,55 @@
+#1.install all the dependency 
+FastAPI --> Backend API framework
+Uvicorn --> Runs our API server
+Celery --> Background task processing
+Redis --> Message broker and result storage
+Pytest --> Automating testing
+
+#2. Activate the virtual environment - .\.venv\Scripts\Activate.ps1
+    To run --> python -m uvicorn app.main:app --reload
+
+* A library is like a tool you pick up and use.
+* A framework is like a structure that guides how you build the entire house.
+
+API = Application Program Interface (Request --> API --> Response)
+HTTP methods, when we communicate with API we commonly use these
+1. GET - Retrieve information
+2. POST - Submit or create something
+3. PUT - Replace existing information
+4. PATCH - Update part of something
+5. DELETE - Remove something
+
+endpoint -- specific URL where API accepts requests 
+JSON -- JavaScript Object Notation (A format used to exchange information between Applications)
+Our API will receiver task details in JSON format and return task information in JSON format
+
+Pydantic is a Python library that validates data using Python type hints; Without validation, unexpected data can cause errors much later in our application. Validation helps catch problems at the API boundary.
+A Pydantic model is a Python class that defines the structure of the data we expect.
+
+When a client sends data to an API using POST, the information is commonly sent inside the HTTP request body.
+
+FastAPI receives the JSON, converts it into Python data, and validates it against our Pydantic model.
+
+FastAPI recognizes these Pydantic model and automatically:
+1. Reads the incoming JSON.
+2. Converts it into a Python object.
+3. Validates the fields.
+4. Calls our function if validation succeeds.
+5. Returns a validation error if it fails.
+
+
+Status code	Meaning	Example
+200	Successful request	Health check
+201	Resource created	Task created
+400	Bad request	Invalid request logic
+404	Not found	Task ID doesn't exist
+422	Validation failed	Missing or invalid fields
+500	Server error	Unexpected application failure
+
+Dictionary = temporary storage.
+Redis = faster external data storage.
+Database = persistent storage.
+
+Redis will act as a message broker
+FastAPI will send task messages to Redis, 
+and a Celery worker will retrieve them and process them.
